@@ -12,6 +12,21 @@
   gtag('config', 'G-2NB4GEMYZC');
 </script>
 
+<script>
+document.addEventListener('click', function(event) {
+  const botao = event.target.closest('a.cta.full');
+
+  if (!botao) return;
+
+  if (botao.href.includes('pay.wiapy.com/Ae8ooSbUDcD')) {
+    gtag('event', 'click_buy', {
+      event_category: 'checkout',
+      event_label: 'Clique em comprar'
+    });
+  }
+});
+</script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#263b2a">
