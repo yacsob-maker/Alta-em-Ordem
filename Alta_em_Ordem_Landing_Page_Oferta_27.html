@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b2a">
+  <meta name="description" content="Alta em Ordem: kit digital para organizar documentos, compromissos e responsabilidades familiares após a alta hospitalar.">
+  <title>Alta em Ordem | Organize os próximos passos</title>
+  <style>
+    :root{
+      --green:#263b2a; --green-2:#38533b; --sage:#7e9076;
+      --cream:#f7f7f1; --paper:#fffefa; --ink:#202820;
+      --muted:#667064; --line:#e4e8df; --gold:#d8b979;
+      --shadow:0 18px 50px rgba(30,48,32,.10);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit}
+    .container{width:min(1080px,calc(100% - 40px));margin-inline:auto}
+    .topbar{padding:18px 0;border-bottom:1px solid var(--line);background:rgba(255,254,250,.88)}
+    .brand{font-weight:850;letter-spacing:.13em;color:var(--green);font-size:.91rem}
+    .hero{padding:54px 0 58px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #dce4d7;border-radius:999px;color:var(--green-2);background:#eef2e9;font-size:.75rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+    h1{font-size:clamp(2.55rem,6vw,4.8rem);line-height:.99;letter-spacing:-.06em;color:var(--green);margin:18px 0;max-width:650px}
+    .hero-copy{font-size:1.12rem;color:var(--muted);max-width:590px;margin:0 0 20px}
+    .ticks{display:flex;flex-wrap:wrap;gap:9px 16px;margin:20px 0;color:#465345;font-size:.88rem}
+    .ticks span:before{content:"✓";font-weight:900;color:var(--sage);margin-right:7px}
+    .price-line{display:flex;align-items:baseline;gap:10px;margin:20px 0 5px}
+    .price{font-size:2.5rem;line-height:1;font-weight:900;color:var(--green);letter-spacing:-.04em}
+    .pay-note{color:var(--muted);font-size:.84rem}
+    .cta{display:inline-flex;justify-content:center;align-items:center;gap:9px;background:var(--green);color:white;text-decoration:none;border:0;border-radius:12px;padding:16px 24px;font-weight:850;font-size:.98rem;box-shadow:0 9px 22px rgba(38,59,42,.18);transition:transform .15s,background .15s;cursor:pointer}
+    .cta:hover{background:#1d3021;transform:translateY(-1px)}
+    .cta:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .cta.full{width:100%}
+    .trust{font-size:.78rem;color:var(--muted);margin-top:11px}
+    .mockup-wrap{position:relative;min-height:440px;display:grid;place-items:center}
+    .mockup-glow{position:absolute;width:360px;height:360px;border-radius:50%;background:#e7ebdf;filter:blur(1px)}
+    .book{position:relative;width:min(310px,78%);min-height:390px;background:linear-gradient(145deg,#fffefa,#eef1e7);border:1px solid #dce2d6;border-radius:12px 22px 22px 12px;box-shadow:var(--shadow);padding:30px 25px;transform:rotate(-5deg)}
+    .book:before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:#dfe4d9}
+    .book-kicker{font-size:.62rem;font-weight:850;letter-spacing:.16em;color:var(--sage);margin:10px 0 20px 8px}
+    .book h2{font-size:2.05rem;line-height:1.02;letter-spacing:-.05em;color:var(--green);margin:0 0 12px}
+    .book p{font-size:.78rem;color:var(--muted);margin:0 0 22px}
+    .mini-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #e5e8df;font-size:.73rem;color:#43503f}
+    .mini-check{width:17px;height:17px;border-radius:50%;background:var(--green-2);color:white;display:grid;place-items:center;font-size:.65rem;flex:none}
+    .book-foot{position:absolute;bottom:22px;left:25px;font-size:.62rem;letter-spacing:.12em;color:var(--sage);font-weight:800}
+    .floating-card{position:absolute;right:0;bottom:36px;background:white;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:13px 16px;font-size:.78rem;color:var(--green);font-weight:750}
+    section{padding:58px 0}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 30px}
+    .section-head h2{font-size:clamp(1.7rem,3.6vw,2.55rem);line-height:1.1;letter-spacing:-.04em;color:var(--green);margin:0 0 12px}
+    .section-head p{color:var(--muted);margin:0}
+    .problem-grid,.deliver-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+    .compare-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px}
+    .compare-card h3{font-size:1.2rem;margin:0 0 18px;color:var(--green)}
+    .compare-list{list-style:none;padding:0;margin:0}
+    .compare-list li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);font-size:1rem;line-height:1.35}
+    .compare-mark{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:950;flex:none;font-size:1rem}
+    .bad .compare-mark{background:#fde9e7;color:#c62828}
+    .good .compare-mark{background:#e3f4e7;color:#16803b}
+    .problem,.deliver{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+    .problem{display:flex;gap:13px;align-items:flex-start}
+    .problem-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#edf1e8;color:var(--green);font-weight:900;flex:none}
+    .problem strong,.deliver strong{display:block;color:var(--green);margin-bottom:4px}
+    .problem p,.deliver p{margin:0;color:var(--muted);font-size:.92rem}
+    .solution{background:#edf1e8;border-block:1px solid #e0e6da}
+    .solution-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+    .solution h2{font-size:clamp(1.8rem,3.5vw,2.5rem);line-height:1.1;color:var(--green);letter-spacing:-.04em;margin:0 0 14px}
+    .solution p{color:#566253}
+    .benefits{list-style:none;padding:0;margin:20px 0}
+    .benefits li{margin:11px 0;color:#3e4c3d}
+    .benefits li:before{content:"✓";color:var(--green-2);font-weight:900;margin-right:10px}
+    .steps{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:23px}
+    .step{display:flex;gap:13px;margin:8px 0 18px}
+    .step:last-child{margin-bottom:0}
+    .step-num{width:30px;height:30px;border-radius:50%;background:var(--green);color:white;display:grid;place-items:center;font-weight:800;flex:none}
+    .step strong{color:var(--green)}
+    .step p{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+    .deliver .num{font-size:.72rem;font-weight:900;letter-spacing:.1em;color:var(--sage);margin-bottom:10px}
+    .format-note{margin-top:18px;text-align:center;color:var(--muted);font-size:.88rem}
+    .offer{background:var(--green);color:white}
+    .offer .section-head h2,.offer .section-head p{color:white}
+    .offer-card{max-width:560px;margin:auto;background:var(--paper);color:var(--ink);border-radius:22px;padding:30px;box-shadow:0 20px 55px rgba(0,0,0,.18)}
+    .offer-label{display:inline-block;background:#edf1e8;color:var(--green);font-size:.73rem;font-weight:850;letter-spacing:.08em;padding:6px 10px;border-radius:999px}
+    .offer-card h3{font-size:1.65rem;color:var(--green);margin:14px 0 4px}
+    .offer-card ul{padding-left:20px;color:#596357}
+    .offer-price{font-size:2.8rem;font-weight:950;letter-spacing:-.05em;color:var(--green);margin:14px 0 0}
+    .bonus-panel{margin:20px 0 12px;padding:18px;border:2px dashed #c6a65f;border-radius:16px;background:#fff9e9}
+    .bonus-ribbon{display:inline-block;background:#246b3a;color:#fff;font-size:.72rem;font-weight:950;letter-spacing:.06em;padding:7px 10px;border-radius:999px}
+    .bonus-panel h4{font-size:1.18rem;line-height:1.2;color:var(--green);margin:12px 0 5px}
+    .bonus-intro{font-size:.88rem;color:#596357;margin:0 0 12px}
+    .bonus-list{display:grid;gap:10px}
+    .bonus-item{display:flex;gap:10px;align-items:flex-start;background:#fff;padding:11px;border-radius:11px;border:1px solid #eee4c9}
+    .bonus-icon{width:28px;height:28px;display:grid;place-items:center;flex:none;border-radius:50%;background:#e5f2e7;color:#18733a;font-weight:950}
+    .bonus-item strong{display:block;color:var(--green);font-size:.9rem}
+    .bonus-item span{display:block;color:#687064;font-size:.8rem;margin-top:2px}
+    .today-note{font-size:.78rem;font-weight:800;color:#72551d;margin:12px 0 0}
+
+    .offer-terms{font-size:.8rem;color:var(--muted);margin:4px 0 18px}
+    .guarantee{display:flex;gap:15px;align-items:flex-start;max-width:690px;margin:28px auto 0;padding:18px;border:1px solid rgba(255,255,255,.22);border-radius:15px}
+    .guarantee .seal{font-size:1.5rem}
+    .guarantee p{margin:3px 0 0;color:#e2e9df;font-size:.87rem}
+    .faq{max-width:760px;margin:auto}
+    details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0}
+    summary{cursor:pointer;font-weight:800;color:var(--green)}
+    details p{color:var(--muted);font-size:.92rem;margin:10px 0 0}
+    .closing{text-align:center;background:#edf1e8;border:1px solid #dfe6d9;border-radius:22px;padding:34px 24px}
+    .closing h2{color:var(--green);font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.1;margin:0 0 10px}
+    .closing p{color:var(--muted);margin:0 0 14px}
+    footer{padding:28px 0 90px;color:var(--muted);font-size:.78rem}
+    .footer-inner{border-top:1px solid var(--line);padding-top:20px}
+    .sticky-buy{display:none}
+    @media(max-width:760px){
+      .container{width:min(100% - 32px,560px)}
+      .hero{padding:38px 0 28px}
+      .hero-grid,.solution-grid{grid-template-columns:1fr;gap:22px}
+      .hero-grid{display:flex;flex-direction:column}
+      .hero-copy{font-size:1rem}
+      .mockup-wrap{width:100%;min-height:390px}
+      .book{min-height:350px}
+      .floating-card{right:2px;bottom:20px}
+      section{padding:43px 0}
+      .problem-grid,.deliver-grid,.compare-grid{grid-template-columns:1fr}
+      .offer-card{padding:24px}
+      .sticky-buy{display:block;position:fixed;z-index:10;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(247,247,241,.96);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+      .sticky-buy .cta{width:100%;padding:13px}
+      footer{padding-bottom:105px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container brand">ALTA EM ORDEM</div>
+  </header>
+
+  <main>
+    <!-- PRIMEIRA DOBRA -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Organização familiar</span>
+          <h1>Sua família não precisa se organizar no improviso.</h1>
+          <p class="hero-copy">Organize os cuidados, as tarefas e as informações da família em um só lugar com 8 materiais práticos para os primeiros 30 dias em casa.</p>
+          <div class="ticks">
+            <span>PDF para imprimir</span><span>Arquivos editáveis</span><span>Pagamento único</span>
+          </div>
+          <p style="margin:22px 0 0"><a class="cta" href="https://SEU-LINK-DE-CHECKOUT-AQUI">QUERO ACESSAR AGORA →</a></p>
+          <div class="trust">Entrega digital após a confirmação do pagamento, conforme as instruções da plataforma de compra.</div>
+        </div>
+
+        <div class="mockup-wrap" aria-label="Prévia ilustrativa do kit Alta em Ordem">
+          <div class="mockup-glow"></div>
+          <div class="book">
+            <div class="book-kicker">KIT DE ORGANIZAÇÃO FAMILIAR</div>
+            <h2>ALTA<br>EM ORDEM</h2>
+            <p>Um lugar para reunir informações, compromissos e tarefas da família.</p>
+            <div class="mini-row"><span class="mini-check">✓</span> Checklist da alta</div>
+            <div class="mini-row"><span class="mini-check">✓</span> Agenda de 14 dias</div>
+            <div class="mini-row"><span class="mini-check">✓</span> Escala familiar</div>
+            <div class="mini-row"><span class="mini-check">✓</span> Controle de despesas</div>
+            <div class="book-foot">ORGANIZAÇÃO • CLAREZA • ROTINA</div>
+          </div>
+          <div class="floating-card">8 materiais práticos<br><span style="font-weight:500;color:#667064">PDF + arquivos editáveis</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEMA -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Quando tudo fica por conta da memória, a rotina pesa.</h2>
+          <p>Veja a diferença entre tentar organizar tudo no improviso e ter um lugar para registrar as informações da família.</p>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-card bad">
+            <h3>Sem organização</h3>
+            <ul class="compare-list">
+              <li><span class="compare-mark">✕</span><span>Informações espalhadas</span></li>
+              <li><span class="compare-mark">✕</span><span>Dificuldade para lembrar consultas e tarefas</span></li>
+              <li><span class="compare-mark">✕</span><span>Familiares sem divisão</span></li>
+              <li><span class="compare-mark">✕</span><span>Informações não chegam a todos</span></li>
+            </ul>
+          </div>
+          <div class="compare-card good">
+            <h3>Com o Alta em Ordem</h3>
+            <ul class="compare-list">
+              <li><span class="compare-mark">✓</span><span>Documentos e contatos reunidos em um só lugar</span></li>
+              <li><span class="compare-mark">✓</span><span>Agenda de 30 dias para registrar compromissos</span></li>
+              <li><span class="compare-mark">✓</span><span>Escala familiar para combinar quem faz cada tarefa</span></li>
+              <li><span class="compare-mark">✓</span><span>Diário e passagem de turno para compartilhar atualizações</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUÇÃO -->
+    <section class="solution">
+      <div class="container solution-grid">
+        <div>
+          <span class="eyebrow">Uma ferramenta simples</span>
+          <h2>Centralize a organização dos próximos passos.</h2>
+          <p>O Alta em Ordem reúne modelos prontos para registrar informações e combinar responsabilidades familiares, sem transformar a rotina em mais uma tarefa complicada.</p>
+          <ul class="benefits">
+            <li>Tenha documentos e contatos reunidos.</li>
+            <li>Visualize compromissos dos primeiros 30 dias.</li>
+            <li>Registre quem ficou responsável por cada tarefa.</li>
+            <li>Compartilhe atualizações de forma mais organizada.</li>
+          </ul>
+          <a class="cta" href="https://SEU-LINK-DE-CHECKOUT-AQUI">QUERO ACESSAR AGORA →</a>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div><strong>Receba os arquivos</strong><p>Acesse o kit digital após a confirmação da compra.</p></div></div>
+          <div class="step"><div class="step-num">2</div><div><strong>Preencha o que importa</strong><p>Use os modelos no computador ou imprima as páginas necessárias.</p></div></div>
+          <div class="step"><div class="step-num">3</div><div><strong>Compartilhe com a família</strong><p>Mantenha as tarefas e informações administrativas mais organizadas.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTREGÁVEIS -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>O que você recebe</h2>
+          <p>Oito materiais para apoiar a organização familiar em um único kit.</p>
+        </div>
+        <div class="deliver-grid">
+          <div class="deliver"><div class="num">MATERIAL 01</div><strong>Checklist da alta</strong><p>Registrar documentos recebidos, contatos e dúvidas.</p></div>
+          <div class="deliver"><div class="num">MATERIAL 02</div><strong>Registro de medicamentos</strong><p>Quadro para transcrever informações da prescrição vigente.</p></div>
+          <div class="deliver"><div class="num">MATERIAL 03</div><strong>Agenda de 30 dias</strong><p>Espaço para compromissos, tarefas, datas.</p></div>
+          <div class="deliver"><div class="num">MATERIAL 04</div><strong>Escala familiar</strong><p>Organize responsáveis principais, substitutos e contatos.</p></div>
+          <div class="deliver"><div class="num">MATERIAL 05</div><strong>Controle de despesas</strong><p>Registre gastos, pagamentos e comprovantes.</p></div>
+          <div class="deliver"><div class="num">MATERIAL 06</div><strong>Diário de acompanhamento</strong><p>Anote tarefas realizadas, pendências e informações.</p></div>
+          <div class="deliver"><div class="num">MATERIAL 07</div><strong>Passagem de turno familiar</strong><p>Registre o que foi feito e o que precisa ser comunicado.</p></div>
+          <div class="deliver"><div class="num">MATERIAL 08</div><strong>Contatos importantes</strong><p>Reúna telefones de serviços, profissionais e familiares.</p></div>
+        </div>
+        <p class="format-note"><strong>Você recebe:</strong> versão PDF para imprimir + arquivos editáveis para preencher digitalmente.</p>
+      </div>
+    </section>
+
+    <!-- OFERTA -->
+    <section class="offer" id="oferta">
+      <div class="container">
+        <div class="section-head">
+          <h2>Tenha tudo organizado.</h2>
+          <p>tudo o que precisa e receba na mesma hora.</p>
+        </div>
+        <div class="offer-card">
+          <span class="offer-label">MATERIAIS PRINCIPAIS</span>
+          <h3>Kit de organização familiar</h3>
+          <ul>
+            <li>8 materiais práticos</li>
+            <li>PDF para impressão</li>
+            <li>Arquivos editáveis</li>
+            <li>Uso no computador ou em papel</li>
+            <li>Registro de medicamentos</li>
+            <li>Controle de despesas</li>
+          </ul>
+
+          <div class="bonus-panel">
+            <span class="bonus-ribbon">🎁 BÔNUS GRÁTIS NA OFERTA DE HOJE</span>
+            <h4>Leve mais 3 materiais extras sem pagar a mais</h4>
+            <p class="bonus-intro">Você recebe estes materiais complementares:</p>
+            <div class="bonus-list">
+              <div class="bonus-item">
+                <div class="bonus-icon">✓</div>
+                <div><strong>Bônus 1 — Roteiro de conversa familiar</strong><span>Ajuda a alinhar quem pode ajudar, quais tarefas assumir e como manter todos informados.</span></div>
+              </div>
+              <div class="bonus-item">
+                <div class="bonus-icon">✓</div>
+                <div><strong>Bônus 2 — Lista de itens para deixar à mão</strong><span>Um espaço para reunir itens de apoio, documentos e informações úteis para a rotina em casa.</span></div>
+              </div>
+              <div class="bonus-item">
+                <div class="bonus-icon">✓</div>
+                <div><strong>Bônus 3 — Cartões de lembretes</strong><span>Pequenos lembretes para destacar compromissos e tarefas importantes do dia a dia.</span></div>
+              </div>
+            </div>
+            <p class="today-note">Condição somente para hoje. Os 3 bônus são incluídos sem custo extra.</p>
+          </div>
+
+          <div class="offer-price">R$ 27,00</div>
+          <div class="offer-terms">Pagamento único. Consulte as formas de pagamento disponíveis no checkout.</div>
+          <a class="cta full" href="https://SEU-LINK-DE-CHECKOUT-AQUI">COMPRAR AGORA →</a>
+          <div class="trust">A entrega e o acesso seguem as instruções apresentadas pela plataforma de pagamento.</div>
+        </div>
+        <div class="guarantee">
+          <div class="seal">✓</div>
+          <div><strong>Compra segura</strong><p>O pagamento é realizado na página segura do provedor escolhido. reembolso assim que comprar é permitido caso não goste.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <div class="container faq">
+        <div class="section-head"><h2>Dúvidas frequentes</h2></div>
+        <details><summary>O produto é físico?</summary><p>Não. O Alta em Ordem é um produto digital. Você recebe arquivos para usar no computador ou imprimir.</p></details>
+        <details><summary>Preciso imprimir os materiais?</summary><p>Não. A impressão é opcional. Você também pode preencher os arquivos editáveis compatíveis com os programas que utilizar.</p></details>
+        <details><summary>Quando recebo o acesso?</summary><p>O acesso é disponibilizado após a confirmação do pagamento, conforme o fluxo de entrega da plataforma de checkout utilizada.</p></details>
+        <details><summary>O kit oferece orientação médica?</summary><p>Não. É uma ferramenta de organização administrativa e familiar. Dúvidas clínicas devem ser esclarecidas com a equipe de saúde responsável.</p></details>
+        <details><summary>Qual é a garantia?</summary><p>Consulte o prazo e as condições de reembolso informados no checkout antes de comprar. Não anuncie um prazo diferente do que estiver efetivamente configurado na plataforma.</p></details>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section>
+      <div class="container">
+        <div class="closing">
+          <h2>Mais clareza para organizar os próximos passos.</h2>
+          <p>Tenha checklist, agenda, registros e divisão de tarefas reunidos em um único kit digital.</p>
+          <div class="price" style="margin:10px 0 18px">R$ 27,00</div>
+          <a class="cta" href="https://SEU-LINK-DE-CHECKOUT-AQUI">QUERO ACESSAR AGORA →</a>
+          <div class="trust">Clique para continuar ao checkout e conferir as condições de compra.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <strong>ALTA EM ORDEM</strong>
+      <p>Material de organização familiar. Não substitui avaliação médica, orientações de enfermagem, prescrição, acompanhamento profissional ou serviços de emergência. O registro de medicamentos deve reproduzir exclusivamente a prescrição vigente; não utilize o material para iniciar, suspender ou alterar medicamentos, doses, horários ou tratamentos.</p>
+      <p>© <span id="year"></span> Alta em Ordem. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <div class="sticky-buy">
+    <a class="cta full" href="https://SEU-LINK-DE-CHECKOUT-AQUI">QUERO ACESSAR AGORA</a>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
