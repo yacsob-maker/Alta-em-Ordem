@@ -347,19 +347,46 @@
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
   
+
 <script>
-document.addEventListener('click', function(event) {
-  const botao = event.target.closest('a.cta.full');
+document.addEventListener('DOMContentLoaded', function () {
 
-  if (!botao) return;
+  document.querySelectorAll('a.cta.full').forEach(function(botao) {
 
-  if (botao.href.includes('pay.wiapy.com/Ae8ooSbUDcD')) {
-    gtag('event', 'click_buy', {
-      event_category: 'checkout',
-      event_label: 'Clique em comprar'
+    botao.addEventListener('click', function(event) {
+
+      event.preventDefault();
+
+      const destino = botao.href;
+
+      let redirecionou = false;
+
+      function irParaCheckout() {
+        if (redirecionou) return;
+        redirecionou = true;
+        window.location.href = destino;
+      }
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'click_buy', {
+          link_url: destino,
+          event_callback: irParaCheckout,
+          event_timeout: 1500
+        });
+
+        setTimeout(irParaCheckout, 1800);
+
+      } else {
+        irParaCheckout();
+      }
+
     });
-  }
+  });
+
 });
 </script>
+</body>
+</html>
+
 </body>
 </html>
