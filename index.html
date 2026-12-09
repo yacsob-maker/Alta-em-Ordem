@@ -176,7 +176,7 @@ src="https://www.facebook.com/tr?id=2531274003974729&ev=PageView&noscript=1"
           <div class="ticks">
             <span>PDF para imprimir</span><span>Arquivos editáveis</span><span>Pagamento único</span>
           </div>
-          <p style="margin:22px 0 0"><a class="cta" href="#cta-principal" onclick="event.preventDefault(); const el=document.getElementById('cta-principal'); el.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>window.scrollBy({top:-80,behavior:'smooth'}),400);">
+          <p style="margin:22px 0 0"><a class="cta" href="#cta-principal" onclick="event.preventDefault(); const el=document.getElementById('cta-principal'); const topo=el.getBoundingClientRect().top+window.scrollY-window.innerHeight/2+60; window.scrollTo({top:topo,behavior:'smooth'});">
   QUERO ACESSAR AGORA ↓
 </a></p>
           <div class="trust">Entrega digital após a confirmação do pagamento, conforme as instruções da plataforma de compra.</div>
